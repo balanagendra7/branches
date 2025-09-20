@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Quiz</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 0; padding: 0; text-align: center;">
+
+    <header style="background-color: #4CAF50; color: white; padding: 20px;">
+        <h1>Simple Quiz App</h1>
+    </header>
+
+    <main style="padding: 20px;">
+        <h2 id="question">Question will appear here</h2>
+
+        <div>
+            <button onclick="checkAnswer(0)" id="btn0" style="margin: 10px; padding: 10px 20px;">Option 1</button>
+            <button onclick="checkAnswer(1)" id="btn1" style="margin: 10px; padding: 10px 20px;">Option 2</button><br>
+            <button onclick="checkAnswer(2)" id="btn2" style="margin: 10px; padding: 10px 20px;">Option 3</button>
+            <button onclick="checkAnswer(3)" id="btn3" style="margin: 10px; padding: 10px 20px;">Option 4</button>
+        </div>
+
+        <h3 id="result"></h3>
+    </main>
+
+    <footer style="background-color: #4CAF50; color: white; padding: 10px;">
+        <p>&copy; 2025 Simple Quiz</p>
+    </footer>
+
+    <script>
+        // Quiz Questions
+        const questions = [
+            {
+                question: "Which tag is used to create a hyperlink in HTML?",
+                options: ["<link>", "<a>", "<href>", "<url>"],
+                answer: 1
+            },
+            {
+                question: "Which language is used for styling web pages?",
+                options: ["HTML", "Python", "CSS", "C++"],
+                answer: 2
+            },
+            {
+                question: "Inside which HTML element do we put JavaScript?",
+                options: ["<js>", "<javascript>", "<script>", "<code>"],
+                answer: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuestion() {
+            document.getElementById("question").textContent = questions[currentQuestion].question;
+            document.getElementById("btn0").textContent = questions[currentQuestion].options[0];
+            document.getElementById("btn1").textContent = questions[currentQuestion].options[1];
+            document.getElementById("btn2").textContent = questions[currentQuestion].options[2];
+            document.getElementById("btn3").textContent = questions[currentQuestion].options[3];
+            document.getElementById("result").textContent = "";
+        }
+
+        function checkAnswer(selected) {
+            if (selected === questions[currentQuestion].answer) {
+                document.getElementById("result").textContent = "✅ Correct!";
+                document.getElementById("result").style.color = "green";
+            } else {
+                document.getElementById("result").textContent = "❌ Wrong! Try again.";
+                document.getElementById("result").style.color = "red";
+                return;
+            }
+            // Move to next question after 1 second
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    loadQuestion();
+                } else {
+                    document.getElementById("question").textContent = "🎉 Quiz Completed!";
+                    document.querySelector("div").style.display = "none";
+                    document.getElementById("result").textContent = "";
+                }
+            }, 1000);
+        }
+
+        // Load first question
+        loadQuestion();
+    </script>
+</body>
+</html>
